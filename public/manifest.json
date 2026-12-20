@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "Умная Школа: Математика и Русский язык",
+  "short_name": "Умная Школа",
+  "description": "Интерактивный школьный тренажёр по математике и русскому языку для учеников 1–4 классов с личным дневником и работой без интернета.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "orientation": "any",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "theme_color": "#1E7549",
+  "background_color": "#FBF9F2",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

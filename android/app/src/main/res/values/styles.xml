@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.UmnayaShkola" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/notebook_green</item>
+        <item name="colorPrimaryDark">@color/notebook_green_dark</item>
+        <item name="colorAccent">@color/notebook_green</item>
+        <item name="android:statusBarColor">@color/notebook_green</item>
+        <item name="android:windowBackground">@color/notebook_paper</item>
+    </style>
+</resources>

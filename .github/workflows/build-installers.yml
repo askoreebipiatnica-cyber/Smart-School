@@ -1,0 +1,85 @@
+name: Build OS Installers (Windows Setup .exe, macOS .dmg, Android .apk)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'index.html'
+      - 'android/**'
+      - 'installers/**'
+      - 'public/umnaya-shkola.ico'
+      - 'public/pwa-512x512.png'
+      - 'scripts/build-installers.mjs'
+
+jobs:
+  build-windows-setup-exe:
+    name: Windows Setup (.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare offline app & installers
+        run: node scripts/build-installers.mjs
+      - name: Install Inno Setup 6
+        run: choco install innosetup -y
+      - name: Compile UmnayaShkola-Windows-Setup.exe
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installers\windows\UmnayaShkola-Setup.iss'
+      - name: Upload Windows Setup (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: UmnayaShkola-Windows-Setup-exe
+          path: dist-installers/UmnayaShkola-Windows-Setup.exe
+
+  build-macos-dmg:
+    name: macOS Installer (.dmg)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare offline app
+        run: node scripts/build-installers.mjs
+      - name: Build UmnayaShkola-macOS.dmg
+        run: bash installers/macos/build-macos-dmg.sh
+      - name: Upload macOS Installer (.dmg)
+        uses: actions/upload-artifact@v4
+        with:
+          name: UmnayaShkola-macOS-dmg
+          path: dist-installers/UmnayaShkola-macOS.dmg
+
+  build-android-apk:
+    name: Android APK (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sync offline index.html & Owl mipmap icons into Android project
+        run: node scripts/sync-android-assets.mjs
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build Android APK
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+          gradle-home-cache-cleanup: true
+      - name: Assemble Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk UmnayaShkola-Android.apk
+      - name: Upload Android APK (.apk)
+        uses: actions/upload-artifact@v4
+        with:
+          name: UmnayaShkola-Android-apk
+          path: UmnayaShkola-Android.apk

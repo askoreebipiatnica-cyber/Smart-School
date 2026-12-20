@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notebook_green">#1E7549</color>
+    <color name="notebook_green_dark">#155635</color>
+    <color name="notebook_paper">#FBF9F2</color>
+</resources>
