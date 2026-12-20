@@ -17,11 +17,13 @@
 </p>
 
 <p align="center">
-  <a href="#-описание-продукта-ru">🇷🇺 Русский</a> ·
+  <a href="#-как-скачать-и-установить-ru">📥 Установка (RU)</a> ·
+  <a href="#-описание-продукта-ru">🇷🇺 О программе</a> ·
   <a href="#-product-overview-en">🇬🇧 English</a> ·
-  <a href="#-демонстрация-функционала--live-demo">🎬 Демо / Demo</a> ·
-  <a href="#-поддержать-проект--support-the-project">💝 Донат / Donate</a> ·
-  <a href="#-правовая-информация-и-лицензия--legal-notice--license">⚖️ Правовая информация / Legal</a>
+  <a href="#-how-to-download--install-en">📥 Install (EN)</a> ·
+  <a href="#-демонстрация-функционала--live-demo">🎬 Демо</a> ·
+  <a href="#-поддержать-проект--support-the-project">💝 Донат</a> ·
+  <a href="#-правовая-информация-и-лицензия--legal-notice--license">⚖️ Лицензия</a>
 </p>
 
 ---
@@ -48,13 +50,55 @@
 - **👨‍👩‍👧 Инструменты для родителей и учителя:** конструктор собственных слов и примеров к диктанту, печать карточек формата A4 на 20 заданий, резервное копирование дневника в файл.
 - **🔒 100% конфиденциальность:** нулевой сетевой трафик, отсутствие трекеров и рекламных SDK — весь прогресс хранится только на устройстве.
 
-### Запуск и сборка
+### 📥 Как скачать и установить (RU)
 
-| Платформа | Как запустить |
-| :--- | :--- |
-| **Web / Браузер** | `npm install && npm run build` — готовая сборка в папке `dist/` (поддерживает установку как PWA). |
-| **Windows (Portable)** | `npm run build:win` — создаёт автономный архив `public/downloads/UmnayaShkola-Windows.zip` с локальным запуском без установки. |
-| **Android (APK / Android Studio)** | `npm run android:sync`, затем откройте папку `android/` в **Android Studio** и выполните сборку (поддерживается Android 7.0+ / API 24+). |
+> [!TIP]
+> **Не нажимайте** зелёную кнопку `<> Code → Download ZIP` вверху страницы — там исходный код для программистов.
+> Готовые файлы для установки лежат в разделе **Releases** (справа на странице GitHub) либо по прямым ссылкам в таблице ниже.
+> Если открылась страница файла на GitHub — нажмите в правом верхнем углу кнопку **⬇ Download raw file** (иконка стрелки вниз).
+
+| Ваше устройство | Что именно скачать | Что делать после скачивания |
+| :--- | :--- | :--- |
+| **📱 Android (телефон / планшет)** | [`public/installers/UmnayaShkola.apk`](public/installers/UmnayaShkola.apk) *(~670 КБ)* | Открыть скачанный `.apk` → нажать **«Установить»** |
+| **💻 Windows 10 / 11 (ПК / ноутбук)** | [`public/installers/UmnayaShkola-Windows.zip`](public/installers/UmnayaShkola-Windows.zip) *(~1,1 МБ)* | **Распаковать ZIP** → запустить **`Умная школа.exe`** |
+| **🌐 Любой ПК / macOS / Linux (без установки)** | [`index.html`](index.html) *(один файл)* | Открыть двойным кликом в Chrome, Edge, Яндекс.Браузере или Safari |
+
+#### 📱 Установка на Android (Android 7.0 и выше)
+1. Откройте раздел **Releases** справа на странице репозитория *(или нажмите на файл [`UmnayaShkola.apk`](public/installers/UmnayaShkola.apk) выше и затем на кнопку **⬇ Download raw file** в правом верхнем углу)*.
+2. Скачайте файл **`UmnayaShkola.apk`** на телефон или планшет.
+3. Откройте скачанный файл в уведомлениях или папке **«Загрузки»** и нажмите **«Установить»**.
+4. Если Android спросит разрешение на установку из этого браузера — нажмите **«Настройки» → включите «Разрешить установку из этого источника»** и вернитесь назад.
+5. Готово! Иконка Совёнка **«Умная Школа»** появится на экране — интернет для работы больше не нужен.
+
+#### 💻 Установка на Windows (Windows 10 / 11)
+1. Откройте раздел **Releases** справа *(или нажмите на файл [`UmnayaShkola-Windows.zip`](public/installers/UmnayaShkola-Windows.zip) выше → кнопка **⬇ Download raw file** в правом верхнем углу)*.
+2. **Обязательно распакуйте архив:** нажмите на скачанный `UmnayaShkola-Windows.zip` правой кнопкой мыши → **«Извлечь всё…»** (в любую удобную папку, например на Рабочий стол). *Не запускайте программу прямо внутри открытого ZIP-архива — рядом с `.exe` должна оставаться папка `app`!*
+3. Откройте распакованную папку и дважды кликните на файл **`Умная школа.exe`** (со значком Совёнка).
+4. Если появится стандартное синее окно **Windows SmartScreen** («Система Windows защитила ваш компьютер» — это нормально для бесплатных программ без платной цифровой подписи) — нажмите **«Подробнее» → «Выполнить в любом случае»**.
+5. Приложение откроется в отдельном окне и будет работать полностью без интернета.
+
+#### 🌐 Запуск без установки (macOS, Linux или любой браузер)
+1. Нажмите на файл [`index.html`](index.html) → нажмите **⬇ Download raw file** в правом верхнем углу.
+2. Откройте сохранённый `index.html` в любом браузере (Chrome, Safari, Firefox, Edge) — все задания и дневник сразу заработают офлайн.
+
+<details>
+<summary>🛠️ Для разработчиков: сборка из исходного кода (Web, Windows, Android Studio)</summary>
+
+```bash
+# 1. Установить зависимости
+npm install
+
+# 2. Собрать веб-версию (папка dist/)
+npm run build
+
+# 3. Пересобрать Windows Portable ZIP (public/installers/UmnayaShkola-Windows.zip) и синхронизировать ассеты Android
+npm run build:installers
+
+# 4. Синхронизировать только Android-проект (затем открыть папку android/ в Android Studio)
+npm run sync:android
+```
+
+</details>
 
 ---
 
@@ -71,7 +115,36 @@
 - **📖 Interactive Cheatsheet & Parent Tools:** interactive Pythagoras multiplication table, grammar rules reference, custom dictation/math builder, A4 printable 20-task worksheets, and local JSON diary backup.
 - **🔒 100% Offline & Child-Safe (0+):** zero third-party requests, zero analytics, zero advertisements — all student progress stays strictly on the device.
 
-### Quick Start & Build
+### 📥 How to Download & Install (EN)
+
+> [!TIP]
+> **Do not** use the green `<> Code → Download ZIP` button at the top — that downloads raw source code.
+> Ready-to-use installers are available in **Releases** (right sidebar on GitHub) or via the direct links below. When a file page opens on GitHub, click **⬇ Download raw file** in the top-right corner.
+
+| Platform | File to Download | Quick Action |
+| :--- | :--- | :--- |
+| **📱 Android 7.0+** | [`public/installers/UmnayaShkola.apk`](public/installers/UmnayaShkola.apk) *(~670 KB)* | Tap the `.apk` file → **Install** |
+| **💻 Windows 10 / 11** | [`public/installers/UmnayaShkola-Windows.zip`](public/installers/UmnayaShkola-Windows.zip) *(~1.1 MB)* | **Extract ZIP** → double-click **`Умная школа.exe`** |
+| **🌐 Any Browser (macOS / Linux / PC)** | [`index.html`](index.html) *(single file)* | Double-click to open in Chrome, Safari, Firefox, or Edge |
+
+#### 📱 Android Installation
+1. Open **Releases** in the right sidebar *(or click [`UmnayaShkola.apk`](public/installers/UmnayaShkola.apk) above and press **⬇ Download raw file** in the top-right corner)*.
+2. Open the downloaded **`UmnayaShkola.apk`** file from your browser notifications or **Downloads** folder and tap **Install**.
+3. If prompted by Android, enable **Allow from this source** for your browser and continue installation.
+4. Launch **Умная Школа** from your home screen — works 100% offline.
+
+#### 💻 Windows Installation (Portable)
+1. Open **Releases** in the right sidebar *(or click [`UmnayaShkola-Windows.zip`](public/installers/UmnayaShkola-Windows.zip) above → **⬇ Download raw file**)*.
+2. **Extract the entire ZIP archive first:** right-click `UmnayaShkola-Windows.zip` → **Extract All…** *(do not run the `.exe` directly inside the ZIP; keep the `app` folder next to the `.exe`)*.
+3. Open the extracted folder and double-click **`Умная школа.exe`**.
+4. If Windows SmartScreen appears, click **More info → Run anyway** (standard notice for free unsigned apps).
+
+#### 🌐 Zero-Install Offline Mode (macOS / Linux / Any PC)
+1. Click [`index.html`](index.html) → click **⬇ Download raw file** in the top-right corner.
+2. Open the saved `index.html` file in any modern browser — everything works offline immediately.
+
+<details>
+<summary>🛠️ For Developers: Build from Source (Web, Windows, Android Studio)</summary>
 
 ```bash
 # 1. Install dependencies
@@ -80,12 +153,14 @@ npm install
 # 2. Build production web bundle (dist/)
 npm run build
 
-# 3. Sync Android project (open android/ in Android Studio)
-npm run android:sync
+# 3. Rebuild Windows portable ZIP (public/installers/UmnayaShkola-Windows.zip) & sync Android assets
+npm run build:installers
 
-# 4. Build Windows portable archive
-npm run build:win
+# 4. Sync Android project only (then open android/ in Android Studio)
+npm run sync:android
 ```
+
+</details>
 
 ---
 
