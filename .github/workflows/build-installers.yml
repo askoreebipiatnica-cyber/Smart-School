@@ -70,7 +70,7 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Build Android APK
         uses: gradle/actions/setup-gradle@v4
-        with:
+        with: platform-tools
           gradle-version: '8.14.3'
           gradle-home-cache-cleanup: true
       - name: Assemble Debug APK
