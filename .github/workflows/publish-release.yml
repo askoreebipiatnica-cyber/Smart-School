@@ -1,0 +1,88 @@
+name: Publish GitHub Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'public/installers/**'
+      - 'android/app/build.gradle.kts'
+      - 'index.html'
+      - '.github/workflows/publish-release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Create or Update Release (APK, Windows ZIP, Offline HTML)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect version from Android Gradle config
+        id: ver
+        run: |
+          VERSION=$(grep -oE 'versionName\s*=\s*"[^"]+"' android/app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)"/\1/')
+          if [ -z "$VERSION" ]; then
+            VERSION="2.1.6"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare release notes
+        run: |
+          sed 's/^          //' << 'EOF' > /tmp/release_notes.md
+          ## 🦉 Умная Школа / Smart School — v${{ steps.ver.outputs.version }}
+
+          **Бесплатный офлайн-тренажёр по математике и русскому языку (1–4 класс, ФГОС РФ).**
+          Работает полностью без интернета, без рекламы, подписок и сбора данных.
+
+          ---
+
+          ### 📥 Что скачать и как установить (RU)
+
+          - **📱 Android 7.0+:** скачайте **`UmnayaShkola.apk`** ниже → откройте файл → нажмите **«Установить»**.
+          - **💻 Windows 10 / 11:** скачайте **`UmnayaShkola-Windows.zip`** → **распакуйте архив** («Извлечь всё…») → запустите **`Умная школа.exe`** *(при окне SmartScreen нажмите «Подробнее» → «Выполнить в любом случае»)*.
+          - **🌐 Любой браузер (macOS / Linux / ПК без установки):** скачайте **`index.html`** и откройте его в Chrome, Safari, Edge или Firefox.
+
+          ---
+
+          ### 📥 Download & Install (EN)
+
+          - **📱 Android 7.0+:** download **`UmnayaShkola.apk`** below → open → tap **Install**.
+          - **💻 Windows 10 / 11:** download **`UmnayaShkola-Windows.zip`** → **extract the ZIP archive** → double-click **`Умная школа.exe`** *(if SmartScreen appears, click More info → Run anyway)*.
+          - **🌐 Zero-Install Browser Mode:** download **`index.html`** and open it in any browser.
+
+          ---
+
+          💝 **Поддержать проект / Donate:** [CloudTips](https://pay.cloudtips.ru/p/ac545b44)
+          ⚖️ Бесплатное ПО (Freeware) в неизменном виде · Все права защищены (ч. 4 ГК РФ).
+          EOF
+
+      - name: Create or update GitHub Release with installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          ASSETS=()
+          [ -f "public/installers/UmnayaShkola.apk" ] && ASSETS+=("public/installers/UmnayaShkola.apk")
+          [ -f "public/installers/UmnayaShkola-Windows.zip" ] && ASSETS+=("public/installers/UmnayaShkola-Windows.zip")
+          [ -f "index.html" ] && ASSETS+=("index.html")
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists — updating assets and notes..."
+            gh release edit "$TAG" \
+              --title "Умная Школа v${VERSION} (Android / Windows / Offline)" \
+              --notes-file /tmp/release_notes.md \
+              --latest
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            echo "Creating new GitHub Release $TAG..."
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --title "Умная Школа v${VERSION} (Android / Windows / Offline)" \
+              --notes-file /tmp/release_notes.md \
+              --latest
+          fi
